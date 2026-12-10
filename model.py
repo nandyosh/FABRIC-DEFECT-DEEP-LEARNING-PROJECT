@@ -1,5 +1,5 @@
 import torch.nn as nn
-MODELS={"efficientnet":"EfficientNetB0","resnet50":"ResNet50","mlp":"MLP Classifier","cnn":"Custom CNN"}
+MODELS={"resnet50":"ResNet50","mlp":"MLP Classifier","cnn":"Custom CNN"}
 
 def build_model(kind,n,pretrained=True):
     if kind=="mlp":

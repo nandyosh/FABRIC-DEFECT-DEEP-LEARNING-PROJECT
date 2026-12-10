@@ -1,6 +1,6 @@
 # FABRIC-DEFECT-CLASSIFICATION
 
-Fabric Defect Classification Using Deep Learning — **Version 7.0**
+Fabric Defect Classification Using Deep Learning — **Version 6.0**
 
 ## Implemented modules
 - Home Dashboard: project overview, dataset inventory and sample previews.
@@ -64,6 +64,3 @@ After preparing the dataset, run `python -u MLP.py --epochs 10 --batch 16` or `p
 
 ## Version 6.0 — ResNet50
 Run `python -u resnet50.py --epochs 10 --batch 16` after preparing the dataset. Visit `/classifier/resnet50`. Pretrained weights may require internet access. Use `--scratch` to train from random initialization. Results are generated locally; no measured fabric accuracy is claimed.
-
-## Version 7.0 — EfficientNetB0
-Run `python -u efficientnet.py --epochs 10 --batch 16` after preparing the dataset. Visit `/classifier/efficientnet`. Pretrained weights may require internet access. Use `--scratch` to train from random initialization. Results are generated locally; no measured fabric accuracy is claimed.
