@@ -1,6 +1,6 @@
 # FABRIC-DEFECT-CLASSIFICATION
 
-Fabric Defect Classification Using Deep Learning — **Version 2.0**
+Fabric Defect Classification Using Deep Learning — **Version 3.0**
 
 ## Implemented modules
 - Home Dashboard: project overview, dataset inventory and sample previews.
@@ -49,6 +49,9 @@ START_WINDOWS.bat
 | 7.0 | EfficientNetB0 |
 | 8.0 | ConvNeXt-Tiny and Model Comparison |
 
-Later modules are not included in this release. No model accuracy is claimed.
+AND and OR perceptrons are now included. Later modules are not included. No image-classification accuracy is claimed.
 
 Run `python exploration.py` after loading the dataset to print EDA statistics and save graphs to `static/charts/eda/`. Visit `/exploration` in the local website.
+
+## Version 3.0 — AND and OR gates
+Independent scripts: `python -u perceptron_and.py` and `python -u perceptron_or.py`. Each prints training results, formulas and truth tables and saves nine PNG figures under `outputs/`. Add `--no-show` for headless execution. The website contains formulas, architecture, expected truth table, interactive model prediction and source code. Evaluation graphs remain local.

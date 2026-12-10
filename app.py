@@ -7,11 +7,14 @@ import json, tempfile
 from exploration import explore
 from load_data import ARCHIVE, MANIFEST, load_data, summary, prepare, preprocess
 
+from perceptron_and import run as run_and
+from perceptron_or import run as run_or
+
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 1024**3
 ROOT = Path(__file__).resolve().parent
 LOCK = Lock()
-NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data'), ('exploration', 'Exploratory Analysis', '/exploration')])]
+NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data'), ('exploration', 'Exploratory Analysis', '/exploration')]), ('Perceptron', [('and','AND Gate','/perceptron/and'),('or','OR Gate','/perceptron/or')])]
 
 @app.context_processor
 def navigation():
@@ -79,6 +82,12 @@ def image_response(path):
     im.save(out, 'PNG')
     out.seek(0)
     return send_file(out, mimetype='image/png')
+
+@app.route('/perceptron/<gate>')
+def perceptron(gate):
+    if gate not in ('and','or'): abort(404)
+    r=(run_and if gate=='and' else run_or)()
+    return render_template(f'perceptron_{gate}.html',page=gate,r=r,source_code=(ROOT/f'perceptron_{gate}.py').read_text(encoding='utf-8'))
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=5000, debug=False)
