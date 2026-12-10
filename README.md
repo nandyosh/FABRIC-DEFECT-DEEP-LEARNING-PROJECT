@@ -1,6 +1,6 @@
 # FABRIC-DEFECT-CLASSIFICATION
 
-Fabric Defect Classification Using Deep Learning — **Version 8.0**
+Fabric Defect Classification Using Deep Learning — **Version 9.0**
 
 ## Implemented modules
 - Home Dashboard: project overview, dataset inventory and sample previews.
@@ -71,3 +71,6 @@ Run `python -u efficientnet.py --epochs 10 --batch 16` after preparing the datas
 
 ## Version 8.0 — ConvNeXt-Tiny
 Run `python -u convnext.py --epochs 10 --batch 16`. Visit `/classifier/convnext`. Use `--scratch` to avoid downloading pretrained weights. No measured fabric accuracy is claimed.
+
+## Version 9.0 — Model Comparison
+Train all five classifiers on the same prepared split, then run `python -u compare_models.py`. Visit `/comparison` for readiness status and source code. Metrics are printed in the terminal; CSV and chart are saved locally. Missing or incompatible results are excluded.
