@@ -4,13 +4,14 @@ from io import BytesIO
 from zipfile import ZipFile, is_zipfile
 from threading import Lock
 import json, tempfile
+from exploration import explore
 from load_data import ARCHIVE, MANIFEST, load_data, summary, prepare, preprocess
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 1024**3
 ROOT = Path(__file__).resolve().parent
 LOCK = Lock()
-NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data')])]
+NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data'), ('exploration', 'Exploratory Analysis', '/exploration')])]
 
 @app.context_processor
 def navigation():
@@ -37,20 +38,26 @@ def data():
                         raise ValueError('Select a valid ZIP archive.')
                     m = prepare(tmp, save=False)
                     tmp.replace(ARCHIVE)
-                    load_data.cache_clear()
+                    load_data.cache_clear(); explore.cache_clear()
                     MANIFEST.write_text(json.dumps(m, indent=2))
                 else:
-                    load_data.cache_clear()
+                    load_data.cache_clear(); explore.cache_clear()
                     prepare()
                 return redirect(url_for('data'))
             except Exception as e:
                 error = str(e)
-                load_data.cache_clear()
+                load_data.cache_clear(); explore.cache_clear()
             finally:
                 if tmp: tmp.unlink(missing_ok=True)
     m = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else None
     return render_template('load_data.html', page='load', s=summary(), m=m, error=error,
                            source_code=(ROOT/'load_data.py').read_text(encoding='utf-8'))
+
+@app.route('/exploration')
+def exploration():
+    with LOCK:
+        d=explore()
+    return render_template('exploration.html', page='exploration', d=d, source_code=(ROOT/'exploration.py').read_text(encoding='utf-8'))
 
 @app.route('/sample/<int:index>')
 def sample(index):

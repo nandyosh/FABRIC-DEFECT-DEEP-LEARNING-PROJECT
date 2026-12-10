@@ -1,11 +1,13 @@
 # FABRIC-DEFECT-CLASSIFICATION
 
-Fabric Defect Classification Using Deep Learning — **Version 1.0**
+Fabric Defect Classification Using Deep Learning — **Version 2.0**
 
 ## Implemented modules
 - Home Dashboard: project overview, dataset inventory and sample previews.
 - Load Dataset: ZIP upload, image decoding validation, exact RGB pixel duplicate detection, folder-based class labels and reproducible class-wise train/validation/test split (70/15/15 target).
 - RGB preview resizing to 64 × 64; the original images remain unchanged in the ZIP.
+
+- Exploratory Data Analysis: nine actual graphs, class statistics, sample gallery, source code tab and original image properties. EDA uses readable inventory before deduplication; pixel statistics use 64 × 64 RGB previews.
 
 ## Dataset
 [Fabric Defect Dataset (Kaggle)](https://www.kaggle.com/datasets/rmshashi/fabric-defect-dataset). Download separately; no dataset or weights are included. Use the original folder structure. Captured subgroups remain separate; Verticle is normalized to Vertical. Exact duplicates with conflicting labels are excluded from splitting. Related but nonidentical images may still cross partitions.
@@ -21,10 +23,12 @@ Open http://127.0.0.1:5000/ and upload the dataset on Load Dataset. Alternativel
 ```text
 app.py
 load_data.py
+exploration.py
 templates/
   base.html
   home.html
   load_data.html
+  exploration.html
 static/
   style.css
 data/
@@ -37,12 +41,14 @@ START_WINDOWS.bat
 | Version | Scope |
 |---|---|
 | 1.0 | Home and Load Dataset |
-| 2.0 | AND and OR perceptrons |
-| 3.0 | MLP XOR |
-| 4.0 | Exploratory Data Analysis |
+| 2.0 | Exploratory Data Analysis |
+| 3.0 | AND and OR perceptrons |
+| 4.0 | MLP XOR |
 | 5.0 | MLP Classifier and Custom CNN |
 | 6.0 | ResNet50 |
 | 7.0 | EfficientNetB0 |
 | 8.0 | ConvNeXt-Tiny and Model Comparison |
 
 Later modules are not included in this release. No model accuracy is claimed.
+
+Run `python exploration.py` after loading the dataset to print EDA statistics and save graphs to `static/charts/eda/`. Visit `/exploration` in the local website.
