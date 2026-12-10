@@ -1,1 +1,48 @@
-# FABRIC-DEFECT-DEEP-LEARNING-PROJECT
+# FABRIC-DEFECT-CLASSIFICATION
+
+Fabric Defect Classification Using Deep Learning — **Version 1.0**
+
+## Implemented modules
+- Home Dashboard: project overview, dataset inventory and sample previews.
+- Load Dataset: ZIP upload, image decoding validation, exact RGB pixel duplicate detection, folder-based class labels and reproducible class-wise train/validation/test split (70/15/15 target).
+- RGB preview resizing to 64 × 64; the original images remain unchanged in the ZIP.
+
+## Dataset
+[Fabric Defect Dataset (Kaggle)](https://www.kaggle.com/datasets/rmshashi/fabric-defect-dataset). Download separately; no dataset or weights are included. Use the original folder structure. Captured subgroups remain separate; Verticle is normalized to Vertical. Exact duplicates with conflicting labels are excluded from splitting. Related but nonidentical images may still cross partitions.
+
+## Run locally (Python 3.11 recommended)
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+Open http://127.0.0.1:5000/ and upload the dataset on Load Dataset. Alternatively place the ZIP at `data/dataset.zip` and click Load Dataset, or run `python load_data.py` before starting Flask. The app is intended for local, single-user academic use, not a public web deployment.
+
+## Structure
+```text
+app.py
+load_data.py
+templates/
+  base.html
+  home.html
+  load_data.html
+static/
+  style.css
+data/
+  README.txt
+requirements.txt
+START_WINDOWS.bat
+```
+
+## Version roadmap
+| Version | Scope |
+|---|---|
+| 1.0 | Home and Load Dataset |
+| 2.0 | AND and OR perceptrons |
+| 3.0 | MLP XOR |
+| 4.0 | Exploratory Data Analysis |
+| 5.0 | MLP Classifier and Custom CNN |
+| 6.0 | ResNet50 |
+| 7.0 | EfficientNetB0 |
+| 8.0 | ConvNeXt-Tiny and Model Comparison |
+
+Later modules are not included in this release. No model accuracy is claimed.
