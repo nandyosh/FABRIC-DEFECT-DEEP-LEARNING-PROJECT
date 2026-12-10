@@ -14,7 +14,7 @@ app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 1024**3
 ROOT = Path(__file__).resolve().parent
 LOCK = Lock()
-NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data'), ('exploration', 'Exploratory Analysis', '/exploration')]), ('Perceptron', [('and','AND Gate','/perceptron/and'),('or','OR Gate','/perceptron/or')])]
+NAV = [('Workspace', [('home', 'Home', '/'), ('load', 'Load Dataset', '/load-data'), ('exploration', 'Exploratory Analysis', '/exploration')]), ('Perceptron', [('and','AND Gate','/perceptron/and'),('or','OR Gate','/perceptron/or'),('xor','MLP XOR','/mlp-xor')]),('Image classification',[('mlp','MLP Classifier','/classifier/mlp'),('cnn','Custom CNN','/classifier/cnn')])]
 
 @app.context_processor
 def navigation():
@@ -82,6 +82,20 @@ def image_response(path):
     im.save(out, 'PNG')
     out.seek(0)
     return send_file(out, mimetype='image/png')
+
+@app.route('/classifier/<kind>')
+def classifier(kind):
+    if kind not in ('mlp','cnn'): abort(404)
+    filename='MLP.py' if kind=='mlp' else 'CNN.py'
+    code=(ROOT/filename).read_text(encoding='utf-8')+'\n\n# Model definitions\n'+(ROOT/'model.py').read_text(encoding='utf-8')+'\n\n# Shared training pipeline\n'+(ROOT/'train.py').read_text(encoding='utf-8')
+    return render_template(f'{kind}.html',page=kind,source_code=code)
+
+@app.route('/mlp-xor')
+def xor_gate():
+    from mlp_xor import run
+    with LOCK:
+        r=run()
+    return render_template('mlp_xor.html',page='xor',r=r,source_code=(ROOT/'mlp_xor.py').read_text(encoding='utf-8'))
 
 @app.route('/perceptron/<gate>')
 def perceptron(gate):
