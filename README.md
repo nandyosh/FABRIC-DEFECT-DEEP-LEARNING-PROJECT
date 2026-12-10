@@ -1,6 +1,6 @@
 # FABRIC-DEFECT-CLASSIFICATION
 
-Fabric Defect Classification Using Deep Learning — **Version 4.0**
+Fabric Defect Classification Using Deep Learning — **Version 7.0**
 
 ## Implemented modules
 - Home Dashboard: project overview, dataset inventory and sample previews.
@@ -49,7 +49,7 @@ START_WINDOWS.bat
 | 7.0 | EfficientNetB0 |
 | 8.0 | ConvNeXt-Tiny and Model Comparison |
 
-AND and OR perceptrons are now included. MLP XOR is also included. Image classifiers are not included yet. No image-classification accuracy is claimed.
+AND and OR perceptrons are now included. MLP XOR is also included. MLP and Custom CNN classifiers are included; ResNet50 transfer learning is included. No image-classification accuracy is claimed.
 
 Run `python exploration.py` after loading the dataset to print EDA statistics and save graphs to `static/charts/eda/`. Visit `/exploration` in the local website.
 
@@ -58,3 +58,12 @@ Independent scripts: `python -u perceptron_and.py` and `python -u perceptron_or.
 
 ## Version 4.0 — MLP XOR
 Run `python -u mlp_xor.py`. Visit `/mlp-xor` for formulas, interactive prediction and source code. Graphs are saved locally in `outputs/xor_gate/`.
+
+## Version 5.0 — Image classifiers
+After preparing the dataset, run `python -u MLP.py --epochs 10 --batch 16` or `python -u CNN.py --epochs 10 --batch 16`. Visit `/classifier/mlp` or `/classifier/cnn`. Numerical evaluation is printed in the terminal; local figures and results are under `outputs/classification/`. No measured fabric accuracy is provided.
+
+## Version 6.0 — ResNet50
+Run `python -u resnet50.py --epochs 10 --batch 16` after preparing the dataset. Visit `/classifier/resnet50`. Pretrained weights may require internet access. Use `--scratch` to train from random initialization. Results are generated locally; no measured fabric accuracy is claimed.
+
+## Version 7.0 — EfficientNetB0
+Run `python -u efficientnet.py --epochs 10 --batch 16` after preparing the dataset. Visit `/classifier/efficientnet`. Pretrained weights may require internet access. Use `--scratch` to train from random initialization. Results are generated locally; no measured fabric accuracy is claimed.
